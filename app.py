@@ -330,7 +330,8 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown(
         r"""
 **Schätzer.** Poisson-Quasi-Likelihood: $\sum_i (y_i - \mu_i)\, x_i = 0$, gelöst durch IRLS: $\beta^{+} = (X^\top W X)^{-1} X^\top W z$ mit Gewicht $W = \mu/(1+\alpha\mu)$ ($\alpha = 0$: Poisson) und Arbeitsantwort $z = \eta + (y - \mu)/\mu$.
-Quasi-Poisson hat dieselben $\hat\beta$. NB2 maximiert die Log-Likelihood der negativ binomialen Verteilung mit $r = 1/\alpha$; $\beta$ und $\alpha$ werden abwechselnd bestimmt ($\alpha$ aus der Profilgleichung).
+Quasi-Poisson hat dieselben $\hat\beta$. NB2 maximiert die Log-Likelihood der negativ binomialen Verteilung mit $r = 1/\alpha$; $\beta$ und $\alpha$ werden abwechselnd bestimmt ($\alpha$ aus der Profilgleichung; Start mit dem Poisson-Fit, Suchbereich $\log r \in [-6,\, 14]$, also $\alpha$ von etwa $8 \cdot 10^{-7}$ bis $403$,
+ist der Score bei $\log r = 14$ noch positiv oder bei $\log r = -6$ negativ, liegt $\hat\alpha$ an diesem Rand; Abbruch bei relativer Änderung der Log-Likelihood unter $10^{-9}$, höchstens 30 Durchläufe).
 
 **Standardfehler.**
 
@@ -343,7 +344,7 @@ Quasi-Poisson hat dieselben $\hat\beta$. NB2 maximiert die Log-Likelihood der ne
 | Hebelkorrektur (HC3-Analogon, in der App „HC3a“) | $A^{-1} \big(\sum_i \tfrac{r_i^2}{(1-h_i)^2} x_i x_i^\top\big) A^{-1}$ |
 | NB2 | $(X^\top W X)^{-1}$ mit $W = \hat\mu/(1+\hat\alpha\hat\mu)$ |
 
-**Namensfalle.** Bei MacKinnon und White (1985) heißt HC3 das Jackknife; die heutige Bedeutung (Hebelkorrektur $r_i/(1-h_i)$) stammt von Davidson und MacKinnon (1993). Die Fassung dieser Demo überträgt sie auf den
+**Namensfalle.** Bei MacKinnon und White (1985) heißt HC3 das Jackknife; die heutige Bedeutung (Hebelkorrektur $r_i/(1-h_i)$) stammt von Davidson und MacKinnon (1993), so MacKinnon (2011). Die Fassung dieser Demo überträgt sie auf den
 Poisson-Fall und heißt darum „Hebelkorrektur (HC3-Analogon)“, nicht „HC3“.
 
 **Grenzwert der Überdeckung.** Stimmt das Mittelwertmodell, ist $\sqrt{n}\,(\hat\beta_1 - \beta_1)$ für $n \to \infty$ normalverteilt mit Mittel 0 und Varianz $(A^{-1} B A^{-1})_{11}$, $A = E[\mu\, x x^\top]$, $B = E[V(\mu)\, x x^\top]$ (Erwartung über das Merkmal).
@@ -356,10 +357,10 @@ Die App berechnet die Erwartungen auf zwei Wegen (Gauss-Hermite mit 80 Knoten un
 **Gamma-Mischung.** Ist $y \mid G \sim \text{Poisson}(\mu G)$ mit $G \sim \text{Gamma}$ (Form $1/\alpha$, Mittel 1), so ist $y$ negativ binomial mit Mittel $\mu$ und Varianz $\mu + \alpha \mu^2$.
 Bei Mittel 3 und $\alpha = \tfrac12$: $P(k) = (k+1)\tfrac{4}{25}\left(\tfrac35\right)^k$, $P(0) = \tfrac{4}{25} = 0{,}16$ gegen $e^{-3} \approx 0{,}0498$ bei Poisson.
 
-**Quasi-Poisson bei $\hat\varphi < 1$.** Wie in R wird $\hat\varphi$ unverändert angewandt: die Intervalle werden dann schmaler als die Poisson-Intervalle. Die App zeigt $\hat\varphi < 1$ nur als Pearson-$\hat\varphi$ je Containerart (Experiment 3), nicht als Intervall und nicht als Regler.
+**Quasi-Poisson bei $\hat\varphi < 1$.** Wie beim Quasi-Poisson-Modell in R, das $\varphi$ nicht beschränkt (Zeileis u. a.), wird $\hat\varphi$ unverändert angewandt: die Intervalle werden dann schmaler als die Poisson-Intervalle. Die App zeigt $\hat\varphi < 1$ nur als Pearson-$\hat\varphi$ je Containerart (Experiment 3), nicht als Intervall und nicht als Regler.
 
-**Literatur** (nur Gelesenes mit Stufe, Stufen: W gelesen, A Abstract, S Suchtreffer). Zeileis, Kleiber, Jackman (2008), Regression Models for Count Data in R (W). Cameron, Count Data Regression Made Simple (W).
-Brooks u. a. (2017), glmmTMB (W). Ver Hoef und Boveng (2007), Quasi-Poisson gegen negativ binomial (nur S). Alle Zahlen dieser Demo sind eigene Nachrechnung in diesem Modell, bei diesen Parametern.
+**Literatur.** Zeileis, Kleiber, Jackman (2008), Regression Models for Count Data in R. Cameron, Count Data Regression Made Simple.
+Brooks u. a. (2017), glmmTMB. MacKinnon (2011), Thirty Years of Heteroskedasticity-Robust Inference. Alle Zahlen dieser Demo sind eigene Nachrechnung in diesem Modell, bei diesen Parametern.
         """
     )
 

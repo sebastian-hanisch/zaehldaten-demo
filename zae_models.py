@@ -11,7 +11,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import optimize, special
 
-ETA_MAX = 30.0          # Kappung des linearen Prädiktors (wie in R): exp(30) ≈ 1e13, darüber Überlauf
+ETA_MAX = 30.0          # Kappung des linearen Prädiktors: exp(30) ≈ 1e13, darüber Überlauf
 ALPHA_MIN = 1e-8        # untere Grenze der NB2-Streuung; bei Unterdispersion hat die Profilgleichung keine Nullstelle (Randlösung bei α ≈ e^-14)
 ALPHA_LOG_RANGE = (-6.0, 14.0)   # Suchbereich für log r = −log α in der Profilgleichung
 
